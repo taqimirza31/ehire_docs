@@ -1,0 +1,33 @@
+/* Fixed nav covers in-page anchor targets — TOC + "On this page" sidebar */
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.vp-doc h5,
+.vp-doc h6 {
+  scroll-margin-top: calc(var(--vp-nav-height) + 24px);
+}
+
+/* Company logo — nav + home hero (VitePress light/dark image pairs) */
+.VPNavBarTitle .logo,
+.VPNavBarTitle .VPImage.logo {
+  height: 32px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+}
+
+.VPHero :deep(.image-src.VPImage img),
+.VPHero :deep(.image-src .VPImage img) {
+  max-height: 140px;
+  max-width: 320px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Manual table-of-contents lists at top of guide pages */
+.vp-doc h2#table-of-contents + ol a,
+.vp-doc h2#table-of-contents + p + ol a {
+  font-weight: 500;
+}
