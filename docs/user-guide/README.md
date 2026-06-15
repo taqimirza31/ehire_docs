@@ -67,10 +67,25 @@ End-user guides for **eHire**, the LDP Logistics HR platform, organized by role.
 
 ## Access notes
 
-1. **Module permissions** — Admins can restrict which modules each user sees via **Settings → User access → allowed modules**.
-2. **Manager scope** — Anyone with direct reports gets manager dashboard and leave approval powers automatically.
-3. **Employee profile link** — Many features (clock in/out, leave, loans, reactions on Company Feed) require your user account to be linked to an employee record.
-4. **Deep links** — Notifications and emails link directly to records (e.g. `/leave/employee?requestId=…`, `/tasks?task=…`, `/it-support?ticket=…`).
+1. **Module permissions** — Admins can restrict which modules each user sees via **Settings → Access Control → allowed modules**.
+2. **Multi-region scope** — Most HR data (employees, jobs, recruitment, onboarding, offboarding, benefits, IT stock) is scoped to your **branch region** (`PK`, `US`, `IN-N`, `IN-S`). Pakistan Super Region admins can view all regions and switch the header **Region** picker. See [System Introduction — Multi-region operations](./introduction.md#_15-multi-region-operations).
+3. **Manager scope** — Anyone with direct reports gets manager dashboard and leave approval powers automatically.
+4. **Employee profile link** — Many features (clock in/out, leave, loans, reactions on Company Feed) require your user account to be linked to an employee record.
+5. **Deep links** — Notifications and emails link directly to records (e.g. `/leave/employee?requestId=…`, `/tasks?task=…`, `/it-support?ticket=…`).
+
+## Recently added (2026)
+
+| Feature | Summary |
+|---------|---------|
+| **Multi-region access** | Branch-based regions; scoped lists and records; Super Region admin for Pakistan HQ |
+| **Access Control hub** | Unified Settings page for users, roles, regions, and branch assignment (`/settings/access-control`) |
+| **Microsoft Calendar (interviews)** | Recruiters connect Outlook once; Teams/onsite invites created on their calendar |
+| **Onboarding templates** | Default section assignees; template name on records; reopen checklist after completion |
+| **Leave 3-step approval** | Optional Manager → Skip-level Manager → HR chain per employee |
+| **Compensation & banking** | Salary breakdown, allowances, banking details, bonuses, stock grants on employee profile |
+| **Offboarding resignation date** | Separate field for when resignation was submitted vs last working day |
+| **Loans (full module)** | Multi-currency applications, HR approval, repayment ledger |
+| **Regional IT stock & benefits** | Asset inventory and benefit cards scoped by region |
 
 ## Related technical docs
 

@@ -74,21 +74,34 @@ Pending leave approvals, Attendance Today table, probation alerts, onboarding/of
 
 ---
 
-## 3. User access & roles
+## 3. User access, roles & multi-region
 
-**Route:** `/settings/user-access`  
+**Route:** `/settings/access-control` (replaces legacy `/settings/user-access`)  
 **API:** `/api/auth/users`, `/api/auth/register`
 
 **Admin only** — HR cannot access this page.
 
+The **Access Control** hub combines user management, role catalog, and multi-region configuration in one interface.
+
+### Tabs / areas
+
+| Area | Purpose |
+|------|---------|
+| **Users** | Create, edit, deactivate users; assign roles, employee link, allowed modules |
+| **Regions** | Overview of PK, US, IN-N, IN-S; assign **region code** to each branch |
+| **Super Region admins** | Grant/revoke `regional_super_admin` for cross-region visibility |
+
 ### Step-by-step: Create user
 
-1. **Settings** → **User access**.
+1. **Settings** → **Access Control**.
 2. **Add user** — email, password (or Microsoft SSO), primary role.
 3. Optional: **additional roles** (grants array).
 4. Link to **employee record** (recommended for self-service).
-5. Optional: **allowed modules** — restrict sidebar to specific modules.
-6. Save.
+5. Assign **branch** — determines the user’s **region** for data access.
+6. Optional: **allowed modules** — restrict sidebar to specific modules.
+7. Save.
+
+Regional admins (non–Super Region) can only assign branches in **their own region** when creating users.
 
 ### Assignable roles
 
@@ -113,6 +126,21 @@ See [README](./README.md) for full module key list.
 ### Deactivate user
 
 Edit user → set inactive — prevents login while preserving audit history.
+
+### Multi-region administration
+
+| Task | Where |
+|------|-------|
+| Assign region to branch | Access Control → **Regions** → branch dropdown |
+| View users by region | Access Control → Users → region filter |
+| Grant Super Region access | Access Control → user edit → **Super Region admin** toggle (PK admins only) |
+| Switch active region view | Top nav **Region** dropdown (Super Region admins only) |
+
+**Region codes:** `PK` (Super Region), `US`, `IN-N`, `IN-S`. India North and South are isolated — never merged.
+
+Ensure every branch has a region before go-live. Employees and users without a resolved region may be invisible to regional admins (fail-closed).
+
+See [System Introduction — Multi-region operations](./introduction.md#_15-multi-region-operations).
 
 ---
 
@@ -241,7 +269,7 @@ All users create tickets. Admin uses same as employee for own tickets.
 | Tab / area | Purpose |
 |------------|---------|
 | **Overview** | Stock stats, open tickets |
-| **Stock** | Inventory CRUD, CSV import |
+| **Stock** | Inventory CRUD, CSV import — **scoped to your region** (Super Region admins can pick region) |
 | **Assigned Systems** | Employee equipment |
 | **Tickets** | **Full org ticket queue** — triage, status, reply, delete |
 | **Procurement / Invoices** | Asset financials |
@@ -287,9 +315,9 @@ Admin sees **all** hub sections:
 | Section | Route | Purpose |
 |---------|-------|---------|
 | Timezone | `/settings/timezone` | Read effective TZ (from branch) |
-| **User access** | `/settings/user-access` | **Admin only** |
+| **Access Control** | `/settings/access-control` | **Admin only** — users, roles, regions, module access |
 | Break-glass security | `/settings/break-glass-authenticator` | Break-glass account only |
-| Organization structure | `/settings/org-structure` | Depts, branches, teams, TZ per branch |
+| Organization structure | `/settings/org-structure` | Depts, branches (**region code** + timezone), teams |
 | Leave | `/settings/leave` | Holidays, types, year-end |
 | Offer templates | `/settings/offer-templates` | Recruitment offer letters |
 | Application form | `/settings/application-form` | Career site form builder |
@@ -308,7 +336,7 @@ Admin sees **all** hub sections:
 
 ### Organization structure detail
 
-**Branches tab** is the source of truth for employee **timezone** and **date format** display.
+**Branches tab** is the source of truth for employee **timezone**, **date format**, and **region code** display. Region codes can also be managed in **Access Control → Regions**.
 
 ---
 
@@ -370,14 +398,17 @@ These modules exist in code but are **hidden in production** for normal users (`
 
 | Action | Location |
 |--------|----------|
-| Create/delete users | Settings → User access |
+| Create/deactivate users | Settings → Access Control |
+| Assign branch / region to user | Settings → Access Control |
+| Set branch region code | Settings → Access Control → Regions |
+| Grant Super Region admin | Settings → Access Control (PK admins) |
 | Delete employee | Employees directory card |
 | Delete shift template | Shifts (API enforced) |
 | Delete job | Recruitment (with HR) |
 | FreshTeam migrations | Employees, Leave, Recruitment |
 | Run probation reminders | API/cron |
 | Configure all email events | Settings → Email notifications |
-| Assign allowedModules per user | Settings → User access |
+| Assign allowedModules per user | Settings → Access Control |
 | View audit logs | `/audit` (prototype in production) |
 
 ---
@@ -415,20 +446,21 @@ Offboarding initiate → Notice period / tasks
 
 ### Configuration checklist (new tenant)
 
-1. **Org structure** — branches (timezone!), departments, teams
-2. **Leave settings** — policies, types, holidays
-3. **Timesheet policy** — work hours, check-in window
-4. **Email notifications** — branding + enable events
-5. **Onboarding templates** — checklist sections
-6. **Application form + offer templates** — recruitment
-7. **User access** — create HR, IT, recruiter accounts
-8. **Employee profile banner** — optional branding
+1. **Org structure** — branches (**region code** + timezone!), departments, teams
+2. **Access Control** — assign regions to branches; create HR/IT/recruiter accounts with correct branch
+3. **Leave settings** — policies, types, holidays
+4. **Timesheet policy** — work hours, check-in window
+5. **Email notifications** — branding + enable events
+6. **Onboarding templates** — checklist sections + **default assignees**
+7. **Application form + offer templates** — recruitment
+8. **Microsoft Calendar app** — env config for interview scheduling (delegated OAuth)
+9. **Employee profile banner** — optional branding
 
 ### Support escalation
 
 | Issue type | Owner |
 |------------|-------|
-| Login / access | Admin (User access) |
+| Login / access | Admin (Access Control) |
 | HR policy | HR + Settings |
 | IT hardware | IT + Asset Management |
 | Recruitment | Recruiter / HR |

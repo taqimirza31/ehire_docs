@@ -19,13 +19,15 @@ hero:
 
 features:
   - title: Employee self-service
-    details: Leave, attendance, profile, IT support, benefits, and company feed — step-by-step guides for every employee.
+    details: Leave, attendance, profile, IT support, benefits, loans, and company feed — step-by-step guides for every employee.
   - title: HR operations
-    details: Employee lifecycle, leave admin, onboarding, offboarding, change requests, and benefits management.
+    details: Employee lifecycle, leave admin (incl. 3-step approval), onboarding templates, offboarding, change requests, compensation, and benefits.
   - title: Recruitment
-    details: Jobs, pipeline, interviews, offers, and hire — for recruiters and hiring managers.
+    details: Region-scoped jobs and talent pool, pipeline, Microsoft Calendar interviews, offers, and hire.
+  - title: Multi-region
+    details: Pakistan, US, and two India sub-regions — scoped data, Super Region admin, and branch-based access control.
   - title: Administration
-    details: User access, org settings, email templates, timesheet policy, and full system configuration.
+    details: Access Control hub, org settings, email templates, timesheet policy, and full system configuration.
 ---
 
 ## Quick links

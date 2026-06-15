@@ -41,6 +41,7 @@ This guide is for **employees** — anyone with a standard login who uses **eHir
 - Use **⌘K / Ctrl+K** (command palette) to jump to modules quickly.
 - Click your **avatar** (top right) for **My Profile** and **Sign out**.
 - The **bell icon** shows notifications; click an item to open the related record.
+- If your company uses **multi-region**, you may see a **region badge** in the header (your branch region). Super Region admins see a region picker instead.
 
 ### What you need linked
 
@@ -172,7 +173,9 @@ You see tasks where you are the **creator**, **assignee**, **watcher**, or (if m
 ### My profile
 
 1. Avatar menu → **My Profile**, or go to `/employees/{your-id}`.
-2. Available tabs: Overview, Personal, Work, Assets, Benefits, Loans (if any), Compensation, Timeoff, Timeline, Documents, Exit (if applicable).
+2. Available tabs: Overview, Personal, Work, Assets, Benefits, Loans (if any), Compensation (view), Timeoff, Timeline, Documents, Exit (if applicable).
+
+**Compensation tab:** View salary history and banking on file — contact HR for changes (HR edits directly, not via change requests).
 
 ### Step-by-step: Update personal information
 
@@ -338,8 +341,9 @@ Clock in/out and view your attendance history. There is **no** submit/approve ti
 ### Approval chain (what happens after you apply)
 
 1. **Manager** (your reporting manager) approves first — if in chain.
-2. **HR** approves second — when required (long leave, notice period, leave type rules, or no manager).
-3. You receive email and in-app notification on approve/reject.
+2. **Skip-level manager** approves second — only if your profile uses **3-step leave approval**.
+3. **HR** approves last — when required (long leave, notice period, leave type rules, no manager, or after manager steps).
+4. You receive email and in-app notification on approve/reject.
 
 ---
 
@@ -463,10 +467,10 @@ If you have **direct reports**, you automatically get **manager** capabilities. 
 ### Leave approvals
 
 1. Dashboard or **Leave** (`/leave` redirects managers to `/leave/admin`).
-2. **Approvals** tab → Approve or Reject with optional remarks.
+2. **Approvals** tab → Approve or Reject with optional remarks. Requests may show step labels: **Manager**, **Skip-level**, or **HR**.
 3. Or use Dashboard pending approvals card.
 
-You **cannot** use HR override — only HR/Admin can skip the manager step.
+You **cannot** use HR override — only HR/Admin can skip the manager step. Skip-level managers approve only when the employee has **3-step** leave approval tier.
 
 ### Manager default modules
 

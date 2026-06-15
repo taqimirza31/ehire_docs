@@ -11,6 +11,8 @@ This guide covers recruitment roles:
 
 HR and Admin have full recruitment access plus settings — see [HR Guide](./hr-limited-hr.md).
 
+> **Multi-region:** Jobs, applications, and talent pool candidates are **region-scoped**. You only see recruitment data for your region unless you are a Super Region admin (with optional region filter in the header). New jobs inherit region from your branch.
+
 ---
 
 ## Table of contents
@@ -84,7 +86,8 @@ HR and Admin have full recruitment access plus settings — see [HR Guide](./hr-
 
 1. **Recruitment** → **Jobs** → **New Job** (`/recruitment/jobs/new`).
 2. Fill: title, department, description, location, salary range, headcount, skills.
-3. **Assign team:**
+3. Job is tagged with your **region** automatically (from your user branch).
+4. **Assign team:**
    - **Limited Recruiter(s)** — scoped access to this job
    - **Hiring Manager(s)** — offer approval and pipeline view
 4. Save as **Draft** or **Publish**.
@@ -113,6 +116,8 @@ HR and Admin have full recruitment access plus settings — see [HR Guide](./hr-
 ## 4. Candidates & talent pool
 
 **Route:** `/recruitment/talent-pool`
+
+Candidates in the talent pool are filtered to **your region**. Manually added candidates get a region from phone/country heuristics or when linked to a job.
 
 ### Candidate sources
 
@@ -179,12 +184,23 @@ Admin, HR, Recruiter, **Limited Recruiter (assigned jobs)**. Hiring managers **c
 
 **Route:** `/recruitment/applications/{appId}/schedule-interview`
 
+### Microsoft Calendar (one-time connect)
+
+Before your first Teams or onsite interview with calendar invites:
+
+1. Open the schedule interview page — if calendar is not connected, click **Connect Microsoft Calendar**.
+2. Sign in with Microsoft (delegated app — separate from SSO login).
+3. Outlook/Teams events are created on **your** calendar as the organizer.
+4. You can disconnect from the schedule page when needed.
+
+If calendar is not configured in the environment, onsite interviews still work; Teams invites require the integration.
+
 ### Step-by-step: Schedule interview (Recruiter / Limited Recruiter)
 
 1. From applicant → **Schedule interview** or open schedule URL.
 2. Choose **screening** or **interview** stage, round (1–3).
 3. Set date, time, timezone, end time.
-4. Format: **Onsite** (location from settings defaults) or **Teams** (needs Microsoft calendar connected).
+4. Format: **Onsite** (location from settings defaults) or **Teams** (requires **Microsoft Calendar** connected).
 5. Select **interview panel** (employees).
 6. Preview/edit **candidate email** and **panel email**.
 7. **Send** — application moves to stage, emails sent, feedback slots created.
@@ -310,8 +326,8 @@ Recruiters use these but cannot access settings unless also HR/Admin:
 
 **Route:** `/careers` (no login)
 
-- Lists **published** jobs
-- Candidates apply → creates candidate + application at **Applied**
+- Lists **published** jobs for the career site (all regions visible to candidates)
+- Candidates apply → creates candidate + application at **Applied** (application inherits job region)
 - Deep link: `/careers?job={jobId}`
 
 Recruiters share career links from job detail **Promote** actions.
@@ -332,7 +348,7 @@ Publish job → Candidate applies → Screen/shortlist → Schedule interview
 |------------|--------|
 | Create a job | Recruitment → Jobs → New Job |
 | See my assigned jobs only | Jobs list (auto-filtered for limited roles) |
-| Schedule interview | Applicant → Schedule interview |
+| Schedule interview | Applicant → Schedule interview (connect Microsoft Calendar first) |
 | Get offer approved | Offer tab → Ask for approval |
 | Approve offer as HM | Applicant → Offer → Approve |
 | Convert to employee | Applicant → Hire (Recruiter/HR) |

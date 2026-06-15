@@ -4,6 +4,8 @@ This guide covers **HR** and **Limited HR** roles. Limited HR has the same HR wo
 
 If you are also a **manager** (direct reports), manager capabilities (leave approvals for your team) apply in addition to this guide.
 
+> **Multi-region:** HR users see employees, recruitment, onboarding, offboarding, benefits, and related lists **scoped to their branch region** unless they are a **Super Region admin** (Pakistan HQ). Limited HR scope stacks with region scope. See [Multi-region operations](./introduction.md#_15-multi-region-operations).
+
 ---
 
 ## Table of contents
@@ -40,7 +42,7 @@ If you are also a **manager** (direct reports), manager capabilities (leave appr
 | Onboarding / Offboarding | Initiate and complete |
 | Benefits | Create cards, assign employees |
 | Loans | Approve applications, manage records |
-| Settings | All except User access (Admin only) |
+| Settings | All except Access Control (Admin only) |
 | Delete employee | No — Admin only |
 | Delete job | Yes (with Admin) |
 
@@ -108,8 +110,9 @@ Limited HR sees the same layout when primary role is `hr`; if primary role is `l
 1. **Employees** → **Add New Employee**.
 2. Complete tabs: Basic, Work, Employment, Personal, Address.
 3. Required: Employee ID, name, job title, department, join date, work email (or onboarding mode).
-4. Use **Generate** for suggested employee ID.
-5. Save → redirected to new profile.
+4. Set **location/branch** correctly — this determines the employee’s **region** in the directory.
+5. Use **Generate** for suggested employee ID.
+6. Save → redirected to new profile.
 
 ### Step-by-step: Edit employee (HR)
 
@@ -125,13 +128,15 @@ All tabs visible: Overview, Personal, Work, Assets, Benefits, Loans (if any), Co
 
 ### Compensation tab
 
-- View and **edit** salary, banking, bonuses, stock grants.
+- View and **edit** salary (with **monthly breakdown**: base, allowances, additional allowance lines), **banking details**, bonuses, stock grants.
+- Calendar-year compensation summary for payroll alignment.
 - Limited HR: typically **no edit** unless full HR grant.
 
 ### Timeoff tab
 
 - View balances and history.
 - **Apply time off on behalf** of employee.
+- Set **Leave approval tier** when editing profile (Work tab): **Standard** (Manager → HR) or **3-Step** (Manager → Skip-level → HR).
 
 ### Start onboarding from profile
 
@@ -193,7 +198,7 @@ Browse reporting hierarchy. Ensure **`manager_id`** is set correctly on employee
 
 | Action | Steps |
 |--------|-------|
-| **Create benefit card** | Title, category (Medical, Life Insurance, Gym, Transport, Meal, Other), provider, validity dates, custom limits |
+| **Create benefit card** | Title, category (Medical, Life Insurance, Gym, Transport, Meal, Other), provider, validity dates, custom limits — card is created in **your active region** |
 | **Assign employees** | Manage Employees → multi-select → optional card/policy number |
 | **Edit / delete card** | Row actions on benefit list |
 | **View stats** | Active cards, enrollments, expiring within 30 days |
@@ -247,19 +252,27 @@ Full ATS access for HR. See also [Recruiter Guide](./recruiter-limited-recruiter
 
 1. **Onboarding** → **Start Onboarding** (or profile → Start Onboarding).
 2. Select employee and **template** (Basic, IT, HR, Finance, etc.).
-3. Review sections; assign **section owners** (IT, HR, manager, etc.).
+3. Review sections — **default assignees** from the template are pre-filled; adjust per section as needed.
 4. Adjust tasks if needed → Submit.
 5. Emails: employee, HR, section assignees.
 
 ### Step-by-step: Complete onboarding
 
-1. Monitor progress in onboarding list/detail.
+1. Monitor progress in onboarding list/detail — **template name** shown on the record.
 2. When **100% tasks** complete → **Mark Complete**.
 3. Employee status → **Active**.
 
+### Reopen checklist (after completion)
+
+If more tasks are needed after onboarding was marked complete:
+
+1. Open the onboarding record → **Reopen checklist**.
+2. Status returns to **In progress**; add tasks or assignees.
+3. Complete again when finished.
+
 ### Templates (HR + Admin)
 
-**Settings → Onboarding templates** — create/edit sections and tasks.
+**Settings → Onboarding templates** — create/edit sections and tasks. Each section can have **default assignees** (employees copied to new onboarding records on initiate).
 
 **Onboarding specialist** grant can run onboarding but not edit templates.
 
@@ -276,8 +289,10 @@ Full ATS access for HR. See also [Recruiter Guide](./recruiter-limited-recruiter
 1. **Offboarding** → **Initiate Offboarding**.
 2. Select employee, type (resignation / termination / contract end), reason.
 3. Configure notice period → sets **in notice** status and exit date.
-4. Set resignation date and optional exit date override.
+4. Set **resignation date** (when the employee submitted resignation) and optional **last working day** override.
 5. Submit → default tasks + **asset return** tasks per assigned equipment.
+
+Resignation date and last working day are tracked separately for compliance and payroll.
 
 ### Step-by-step: Complete offboarding
 
@@ -360,15 +375,18 @@ Configure: policy timezone, working days, work-day start/end, grace minutes, hal
 ### Leave settings (`/settings/leave`)
 
 - Company **holidays**
-- **Leave types** and policies (accrual, approval rules, attachments)
+- **Leave types** and policies (accrual, approval rules, attachments); mark types as **compensation leave (comp off)** where applicable
 - **Year-end processing** — carry-forward
 - **Manual accrual run**
 
 ### Approval chain rules
 
 1. **Manager** first (reporting manager).
-2. **HR** second when: leave type requires it, notice period, request > 5 days, or no manager.
-3. **Auto-approve** when leave type allows and rules match.
+2. **Skip-level manager** second — only when employee has **3-step** leave approval tier.
+3. **HR** final step when: leave type requires it, notice period, request > 5 days, no manager, or 3-step chain complete.
+4. **Auto-approve** when leave type allows and rules match.
+
+HR can use **HR override** to skip pending manager/skip-level steps when needed.
 
 ---
 
@@ -409,6 +427,7 @@ HR sees **all org tasks** on the board. Create, assign, edit, delete any task.
 |---------|:--:|:----------:|
 | Timezone (read-only) | ✓ | ✓ |
 | User access | ✗ | ✗ |
+| Access Control / regions | ✗ | ✗ |
 | Organization structure | ✓ | ✗ |
 | Leave (holidays & types) | ✓ | ✗ |
 | Offer letter templates | ✓ | ✗ |
@@ -460,6 +479,9 @@ Enable/disable events, edit templates, configure email branding (logo, colors).
 | Assign benefit | Benefits → Create → Manage Employees |
 | Hire candidate | Recruitment → Hire → Onboarding |
 | Start offboarding | Offboarding → Initiate |
+| Reopen onboarding checklist | Onboarding record → Reopen checklist |
+| Edit compensation / banking | Employee profile → Compensation |
+| Set 3-step leave approval | Employee profile → Edit → Leave approval tier |
 | Approve loan | Loans → Applications → Approve |
 | Post company announcement | Company Feed → compose + optional Pin |
 | Edit email templates | Settings → Email notifications |

@@ -22,6 +22,7 @@ This document is the **starting point** for understanding what the system is, wh
 12. [Production vs upcoming modules](#_12-production-vs-upcoming-modules)
 13. [Getting started](#_13-getting-started)
 14. [Documentation map](#_14-documentation-map)
+15. [Multi-region operations](#_15-multi-region-operations)
 
 ---
 
@@ -250,7 +251,7 @@ Most accounts use `employee` as baseline with **additional grants** in a roles a
 
 ### Module-level permissions
 
-Admins can restrict sidebar visibility per user via **allowed modules** in Settings → User access. Dashboard and Settings remain always accessible.
+Admins can restrict sidebar visibility per user via **allowed modules** in Settings → Access Control. Dashboard and Settings remain always accessible.
 
 ### Documentation by role
 
@@ -286,11 +287,12 @@ Rich profiles with tabs: Overview, Personal, Work, Assets, Benefits, Loans, Comp
 ### Leave management
 
 - Multiple leave types with accrual, carry-forward, and approval rules
-- Half-day and full-day requests
-- Manager → HR sequential approval (with HR override)
+- **Standard approval:** Manager → HR (configurable per leave type)
+- **3-step approval (optional):** Manager → Skip-level manager → HR — set per employee on profile (**Leave approval tier**)
+- Half-day and full-day requests; **compensation leave (comp off)** type for crediting days worked on holidays
 - Team calendar of approved leave
 - Auto-sync to **attendance** records
-- Configurable holidays and workweek
+- Configurable holidays and workweek; manual accrual run and year-end processing
 - Email and in-app notifications at every step
 
 ### Time & attendance
@@ -304,17 +306,18 @@ Rich profiles with tabs: Overview, Personal, Work, Assets, Benefits, Loans, Comp
 
 ### Recruitment (ATS)
 
-- Job posting with draft/publish lifecycle
+- Job posting with draft/publish lifecycle; jobs carry a **region** (from creator’s branch)
 - Public career site
 - Pipeline stages from Applied through Hired
-- Interview scheduling with Teams/onsite, panelists, feedback
+- Interview scheduling with **Microsoft Calendar connect** (Outlook/Teams onsite), panelists, feedback
 - Offer letters with templates and e-sign
 - Hire converts candidate to employee record
+- Talent pool candidates are **region-filtered**
 
 ### Onboarding & offboarding
 
-- **Onboarding:** section-based checklists from templates; assignees per section; smart tasks (work email, laptop, nickname)
-- **Offboarding:** notice period tracking, auto asset-return tasks, audit log, completion hooks
+- **Onboarding:** section-based checklists from templates; **default section assignees** on templates (copied when initiating); assignees per section on each record; smart tasks (work email, laptop, nickname); **template name** stored on the record; **reopen checklist** after completion to add more tasks
+- **Offboarding:** notice period tracking, **resignation date** (when employee submitted resignation) separate from last working day, auto asset-return tasks, audit log, completion hooks; region-scoped like other HR records
 
 ### Company Feed
 
@@ -328,12 +331,22 @@ Rich profiles with tabs: Overview, Personal, Work, Assets, Benefits, Loans, Comp
 - Employees report issues against assigned devices
 - IT manages full queue in Asset Management
 - Ticket priorities, statuses, activity thread
+- Asset **stock inventory is region-scoped** (each region maintains its own stock)
 - Asset stock, assignments, procurement, audit
 
 ### Benefits & loans
 
-- **Benefits:** HR creates categorized cards (medical, insurance, gym, etc.) with custom limit fields; assigns to employees
-- **Loans:** salary advance and personal loan applications; HR approval; payment ledger and multi-currency support
+- **Benefits:** HR creates categorized cards (medical, insurance, gym, etc.) with custom limit fields; assigns to employees; cards are **region-scoped** (created in your active region)
+- **Loans:** salary advance and personal loan applications with **multi-currency** support; HR approval; payment ledger and monthly deduction tracking
+
+### Compensation (employee profile)
+
+HR/Admin manage on the profile **Compensation** tab:
+
+- Salary records with **monthly breakdown** (base, allowances, additional allowance lines)
+- **Banking details** (primary account, IBAN, etc.)
+- Bonuses and stock grants
+- Calendar-year compensation summary
 
 ### Tasks
 
@@ -346,11 +359,12 @@ Rich profiles with tabs: Overview, Personal, Work, Assets, Benefits, Loans, Comp
 
 | Area | Configurable items |
 |------|-------------------|
-| Organization | Departments, branches (timezone!), teams, levels |
-| Leave | Policies, types, holidays, year-end |
+| **Access Control** | Users, roles, branch/region assignment, Super Region admin grant, module access |
+| Organization | Departments, branches (**region code** + timezone!), teams, levels |
+| Leave | Policies, types (incl. compensation leave), holidays, year-end |
 | Timesheets | Org policy, check-in reminders |
 | Recruitment | Application form, offer templates, interview locations |
-| Onboarding | Checklist templates |
+| Onboarding | Checklist templates with **default section assignees** |
 | Email | Branding, 50+ event templates |
 | Users | Accounts, roles, module access |
 
@@ -388,7 +402,7 @@ Templates support placeholders (employee name, dates, links) and company brandin
 | Integration | Purpose |
 |-------------|---------|
 | **Microsoft SSO** | Sign in with Microsoft (Azure AD) |
-| **Microsoft Calendar** | Interview scheduling as Outlook/Teams events |
+| **Microsoft Calendar (delegated)** | Recruiters connect Outlook once; interview scheduling creates calendar invites on **their** mailbox (Teams online meetings or onsite with location) |
 | **Microsoft Teams** | Meeting creation for interviews and Schedule Meeting |
 | **SharePoint** | Document storage: avatars, profile banner, feed attachments, employee files |
 | **Resend (email)** | Transactional and recruitment thread emails |
@@ -445,10 +459,72 @@ These may appear in sidebar only for development/testing. Do not include them in
 
 ### For administrators
 
-1. **Settings → User access** — create users, assign roles and modules.
-2. Configure integrations (SSO, SharePoint, email).
+1. **Settings → Access Control** — create users, assign **branch/region**, roles and modules; configure branch **region codes** on the Regions tab.
+2. Configure integrations (SSO, SharePoint, Microsoft Calendar app, email).
 3. Set timesheet policy and leave policies before go-live.
 4. Read [Admin Guide](./admin.md).
+
+---
+
+## 15. Multi-region operations
+
+eHire supports **multi-region access control** for LDP’s global footprint. Data is partitioned by region so regional HR and admins see only their population — while Pakistan HQ retains cross-region visibility.
+
+### Region codes
+
+| Code | Label | Notes |
+|------|-------|-------|
+| **PK** | Pakistan | **Super Region** — Pakistan-region Admins get global visibility |
+| **US** | United States | Isolated US operations |
+| **IN-N** | India — North | Isolated from IN-S |
+| **IN-S** | India — South | Isolated from IN-N (includes India Remote) |
+
+Remote branches follow business rules (e.g. UAE Remote → PK, India Remote → IN-S).
+
+### How region is determined
+
+1. Each **branch** has a `region_code` (Settings → Organization structure or Access Control → Regions).
+2. Each **user** is linked to a branch (directly or via their employee record).
+3. At login, the user’s effective region drives list filters and access checks.
+4. **Employees** inherit region from their **branch** (location text can backfill branch if missing).
+
+### What is region-scoped
+
+| Area | Scoping |
+|------|---------|
+| Employee directory & profiles | Employee branch region |
+| Recruitment jobs & applications | Explicit region on job/application |
+| Talent pool candidates | Region on candidate (from job or inferred) |
+| Onboarding & offboarding records | Region on record |
+| Benefit cards | Region on card |
+| IT stock inventory | Region on stock item |
+| Dashboard KPIs (HR/Admin) | Filtered to active region view |
+
+Users **cannot** open records belonging to another region (403). Records with **no region assigned** are visible only to Super Region admins (fail-closed).
+
+### Super Region admin
+
+| Who | Capability |
+|-----|------------|
+| **Pakistan-region Admin** | Automatic cross-region access |
+| **`regional_super_admin` grant** | Same — granted in Access Control for admin users in PK |
+
+Super Region admins see a **Region** dropdown in the top navigation:
+
+- **All Regions** — org-wide lists
+- **PK / US / IN-N / IN-S** — filter list views to one region (API `?region=`)
+
+Regional admins (non-super) see a read-only **region badge** in the header — no picker.
+
+### Setting up a new region user
+
+1. Ensure the employee’s **branch** has the correct region code.
+2. In **Access Control**, create or edit the user and assign the matching **branch**.
+3. Grant appropriate role (HR, recruiter, etc.) — they will only see data in that region.
+
+### India sub-regions
+
+**IN-N** and **IN-S** are **never** treated as the same region. A user in India North cannot see India South employees, jobs, or candidates, and vice versa. Only Super Region admins span both.
 
 ### Public URLs (no login)
 

@@ -63,6 +63,7 @@ export default defineConfig({
         items: [
           { text: "System introduction", link: "/user-guide/introduction" },
           { text: "Documentation index", link: "/user-guide/README" },
+          { text: "Multi-region operations", link: "/user-guide/introduction#_15-multi-region-operations" },
         ],
       },
       {
